@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Akhilesh & Merin Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffdde1,#f9c5d1,#fbc2eb,#a6c1ee);
+background-size:400% 400%;
+animation:bgMove 12s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+text-align:center;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:42px;
+}
+
+.section{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.gallery img{
+width:30%;
+border-radius:12px;
+margin:5px;
+}
+
+button{
+background:#ff4d6d;
+border:none;
+color:white;
+padding:12px 25px;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+}
+
+.envelope{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:22px;
+cursor:pointer;
+}
+
+#main{
+display:none;
+}
+
+.countdown{
+font-size:22px;
+margin-top:10px;
+}
+
+iframe{
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openInvite()">
+📩 Tap to Open Wedding Invitation
+</div>
+
+<div id="main">
+
+<div class="container">
+
+<h1>Akhilesh Mathew ❤️ Merin Sara Jacob</h1>
+
+<p>Together with their families invite you to celebrate their wedding</p>
+
+<div class="section">
+
+<h2>Wedding Countdown</h2>
+
+<div class="countdown" id="countdown"></div>
+
+</div>
+
+<div class="section">
+
+<h2>Wedding Venue</h2>
+
+<p>
+St Stephen’s Cathedral<br>
+Makamkunnu, Pathanamthitta
+</p>
+
+<iframe
+width="100%"
+height="250"
+src="https://maps.google.com/maps?q=St%20Stephens%20Cathedral%20Makamkunnu%20Pathanamthitta&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+<div class="section">
+
+<h2>Couple Gallery</h2>
+
+<div class="gallery">
+<img src="https://picsum.photos/400?1">
+<img src="https://picsum.photos/400?2">
+<img src="https://picsum.photos/400?3">
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Watch Wedding Live</h2>
+
+<iframe width="100%" height="250"
+src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+allowfullscreen></iframe>
+
+</div>
+
+<div class="section">
+
+<h2>RSVP</h2>
+
+<input placeholder="Your Name" style="padding:10px;width:80%;margin:5px"><br>
+
+<select style="padding:10px;width:80%;margin:5px">
+<option>Will Attend</option>
+<option>Not Able to Attend</option>
+</select>
+
+<br><br>
+
+<button>Submit</button>
+
+</div>
+
+<div class="section">
+
+<h2>Share Invitation</h2>
+
+<button onclick="share()">Share on WhatsApp</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openInvite(){
+document.querySelector(".envelope").style.display="none";
+document.getElementById("main").style.display="block";
+}
+
+var weddingDate=new Date("April 6, 2026 10:00:00").getTime();
+
+var x=setInterval(function(){
+
+var now=new Date().getTime();
+var distance=weddingDate-now;
+
+var days=Math.floor(distance/(1000*60*60*24));
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+days+" Days "+hours+" Hours "+minutes+" Minutes "+seconds+" Seconds";
+
+},1000);
+
+function share(){
+
+var url=window.location.href;
+
+window.open("https://wa.me/?text=You are invited to our wedding! "+url);
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
